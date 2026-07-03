@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+ * CODEXA DESIGN TOKENS
+ * -----------------------------------------------------------------------
+ * Palette rationale:
+ *  - Ink / Paper   → base surfaces. Ink is a blue-black (not pure #000) so
+ *                    dark mode feels engineered, not flat.
+ *  - Violet        → brand/primary. Used for links, primary actions, focus.
+ *  - Coral         → signal accent. Reserved for high-intent CTAs and
+ *                    highlights only — never for large surfaces.
+ *  - Slate         → secondary text, borders, quiet UI.
+ * Semantic tokens (--background, --primary, etc.) are what components
+ * consume. Raw palette values live only in this block, so a rebrand means
+ * editing colors in ONE place.
+ * ---------------------------------------------------------------------- */
+
+:root {
+  /* raw palette */
+  --palette-ink: #0c0e16;
+  --palette-paper: #f6f5f2;
+  --palette-violet: #5b4fe8;
+  --palette-violet-strong: #4a3ed1;
+  --palette-violet-soft: #8b7fff;
+  --palette-coral: #ff6b4a;
+  --palette-slate: #5a5f72;
+  --palette-success: #1a9d6c;
+  --palette-warning: #b5790a;
+
+  /* semantic — light mode (default) */
+  --background: var(--palette-paper);
+  --foreground: var(--palette-ink);
+  --card: #ffffff;
+  --card-foreground: var(--palette-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--palette-ink);
+  --primary: var(--palette-violet);
+  --primary-foreground: #f6f5f2;
+  --secondary: #ecebfb;
+  --secondary-foreground: var(--palette-ink);
+  --muted: #ecebe6;
+  --muted-foreground: var(--palette-slate);
+  --accent: var(--palette-coral);
+  --accent-foreground: #1a0f0a;
+  --success: var(--palette-success);
+  --success-foreground: #ffffff;
+  --warning: var(--palette-warning);
+  --warning-foreground: #ffffff;
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+  --border: #e3e1db;
+  --input: #e3e1db;
+  --ring: var(--palette-violet);
+
+  --radius: 0.75rem;
+
+  /* shadows — layered + soft, tuned for a light surface. Colors carry a
+     hint of --palette-ink rather than pure black, so shadows feel like
+     depth rather than a gray smudge. Named --shadow-value-* (not
+     --shadow-*) so the @theme inline block below can alias them without
+     a self-referencing CSS variable. */
+  --shadow-color: 12 14 22;
+  --shadow-value-xs: 0 1px 2px rgb(var(--shadow-color) / 0.05);
+  --shadow-value-sm: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 1px 2px rgb(var(--shadow-color) / 0.04);
+  --shadow-value-md: 0 8px 16px -4px rgb(var(--shadow-color) / 0.08), 0 2px 6px rgb(var(--shadow-color) / 0.05);
+  --shadow-value-lg: 0 24px 48px -12px rgb(var(--shadow-color) / 0.16), 0 4px 12px rgb(var(--shadow-color) / 0.06);
+  --shadow-value-xl: 0 40px 80px -20px rgb(var(--shadow-color) / 0.22);
+  --shadow-value-glow: 0 0 0 1px rgb(91 79 232 / 0.14), 0 8px 24px -4px rgb(91 79 232 / 0.35);
+
+  /* gradients */
+  --gradient-brand: linear-gradient(135deg, var(--palette-violet) 0%, var(--palette-violet-soft) 55%, var(--palette-coral) 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgb(91 79 232 / 0.12) 0%, rgb(255 107 74 / 0.1) 100%);
+  --gradient-radial-glow: radial-gradient(circle at center, rgb(91 79 232 / 0.35) 0%, rgb(91 79 232 / 0) 70%);
+
+  /* glassmorphism */
+  --glass-bg: rgb(255 255 255 / 0.6);
+  --glass-border: rgb(255 255 255 / 0.5);
+  --glass-shadow: 0 8px 32px rgb(var(--shadow-color) / 0.1);
+}
+
+.dark {
+  --background: var(--palette-ink);
+  --foreground: var(--palette-paper);
+  --card: #131622;
+  --card-foreground: var(--palette-paper);
+  --popover: #131622;
+  --popover-foreground: var(--palette-paper);
+  --primary: #8078f2;
+  --primary-foreground: #0c0e16;
+  --secondary: #1a1d2b;
+  --secondary-foreground: var(--palette-paper);
+  --muted: #161926;
+  --muted-foreground: #9a9eb4;
+  --accent: #ff8062;
+  --accent-foreground: #1a0f0a;
+  --success: #34c98c;
+  --success-foreground: #08150f;
+  --warning: #e6a53d;
+  --warning-foreground: #1a1206;
+  --destructive: #ff6961;
+  --destructive-foreground: #1a0f0a;
+  --border: #232739;
+  --input: #232739;
+  --ring: #8078f2;
+
+  --shadow-color: 0 0 0;
+  --shadow-value-xs: 0 1px 2px rgb(var(--shadow-color) / 0.3);
+  --shadow-value-sm: 0 2px 4px rgb(var(--shadow-color) / 0.35), 0 1px 2px rgb(var(--shadow-color) / 0.25);
+  --shadow-value-md: 0 8px 16px -4px rgb(var(--shadow-color) / 0.4), 0 2px 6px rgb(var(--shadow-color) / 0.3);
+  --shadow-value-lg: 0 24px 48px -12px rgb(var(--shadow-color) / 0.55), 0 4px 12px rgb(var(--shadow-color) / 0.3);
+  --shadow-value-xl: 0 40px 80px -20px rgb(var(--shadow-color) / 0.6);
+  --shadow-value-glow: 0 0 0 1px rgb(128 120 242 / 0.25), 0 8px 24px -4px rgb(128 120 242 / 0.45);
+
+  --gradient-brand: linear-gradient(135deg, #8078f2 0%, #a89dff 55%, #ff8062 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgb(128 120 242 / 0.18) 0%, rgb(255 128 98 / 0.14) 100%);
+  --gradient-radial-glow: radial-gradient(circle at center, rgb(128 120 242 / 0.45) 0%, rgb(128 120 242 / 0) 70%);
+
+  --glass-bg: rgb(19 22 34 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.4);
+}
+
+/* Bridge semantic tokens + font variables into Tailwind's utility engine */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  /* shadow-xs / shadow-sm / shadow-md / shadow-lg / shadow-xl / shadow-glow utilities */
+  --shadow-xs: var(--shadow-value-xs);
+  --shadow-sm: var(--shadow-value-sm);
+  --shadow-md: var(--shadow-value-md);
+  --shadow-lg: var(--shadow-value-lg);
+  --shadow-xl: var(--shadow-value-xl);
+  --shadow-glow: var(--shadow-value-glow);
+
+  /* fluid type scale — clamps between a mobile floor and a desktop ceiling
+     so headings scale smoothly instead of jumping at breakpoints. Use
+     alongside (not instead of) the default Tailwind text-* scale. */
+  --text-hero: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
+  --text-hero--line-height: 1.02;
+  --text-display: clamp(2.25rem, 1.7rem + 2.5vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-title: clamp(1.5rem, 1.3rem + 0.9vw, 2.25rem);
+  --text-title--line-height: 1.15;
+
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes fade-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Visible keyboard focus everywhere — never rely on default outline alone */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * UTILITY LAYER — glass, hover, gradient
+ * Hand-authored utilities that don't map to a single Tailwind value, kept
+ * in one place so "glass" or "a premium hover lift" means the same thing
+ * everywhere they're used. Prefer these over ad-hoc component-level CSS.
+ * ---------------------------------------------------------------------- */
+@layer utilities {
+  /* Glassmorphism surface. Needs a backdrop behind it (image, gradient,
+     or content) to read as glass — flat on a solid background. */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  /* Lift + deepen shadow on hover — the default "this is interactive"
+     treatment for cards, list rows, and clickable tiles. */
+  .hover-lift {
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Soft brand-colored glow on hover — reserved for primary actions. */
+  .hover-glow {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+  }
+
+  /* Subtle scale — for icons, badges, small interactive chips. */
+  .hover-scale {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Brand gradient applied to text — headline emphasis, used sparingly. */
+  .gradient-text {
+    background: var(--gradient-brand);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-brand {
+    background: var(--gradient-brand);
+  }
+
+  .bg-gradient-brand-soft {
+    background: var(--gradient-brand-soft);
+  }
+}
